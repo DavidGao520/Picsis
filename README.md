@@ -1,6 +1,10 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Picsis: your whole medicine cabinet, zipped up" width="100%">
+  <a href="https://davidgao520.github.io/Picsis/"><img src="assets/banner.svg" alt="Picsis: your whole medicine cabinet, zipped up" width="100%"></a>
 </p>
+
+<h3 align="center">
+  <a href="https://davidgao520.github.io/Picsis/">▶ Open the live site</a>
+</h3>
 
 <p align="center">
   <img alt="Status: concept" src="https://img.shields.io/badge/status-concept-e6c453?style=for-the-badge&labelColor=232c1c">
@@ -108,10 +112,12 @@ Then open <http://localhost:8000>. Opening `index.html` directly in a browser wo
 
 ## 🌍 Deploy
 
+The live site is at **<https://davidgao520.github.io/Picsis/>**. GitHub Pages serves it from the `main` branch, so every push updates it.
+
 It is a static site, so any static host works.
 
-- **Vercel:** import this repo, keep the defaults (no framework, no build command), and deploy.
 - **GitHub Pages:** Settings → Pages → Deploy from a branch → `main`, `/ (root)`.
+- **Vercel:** import this repo, keep the defaults (no framework, no build command), and deploy.
 
 ## 📊 The research behind it
 

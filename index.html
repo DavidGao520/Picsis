@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Picsis</title>
-<meta name="claude:search" content="A one-page website for Picsis, a soft zip case with ten labeled medicine pouches for first-year college students. Visitors scroll to unzip a live 3D model of the case, drag to turn it, click pouches to slide them off the rail, tap packets and refill them, pick one of five fabric looks that re-skins the whole page, and join a waitlist. Deep green and cream product landing page with interactive 3D, floating particles and cursor effects.">
+<meta name="claude:search" content="A one-page website for Picsis, a slim soft zip case with ten labeled medicine pouches for first-year college students. Visitors scroll to unzip a live 3D model of the case, drag to turn it, click pouches to slide them off the rail, tap packets and refill them, pick one of five fabric looks that re-skins the whole page, and join a waitlist. Deep green and cream product landing page with interactive 3D, floating particles and cursor effects.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -290,7 +290,7 @@ nav ul{display:none}.logo{margin-right:auto}#zipbar{display:none}
     <div class="hero" id="hero">
       <h1 class="foil" id="h1">Your whole medicine cabinet, zipped up.</h1>
       <div class="hb">
-        <p class="lede">Picsis is a soft zip case that opens flat like a book. Ten labeled pouches hold sealed single-dose packets, each with its original label. <span class="wide">Made for first-year students, starting at UW.</span></p>
+        <p class="lede">Picsis is a slim, soft zip case that opens flat like a book. Ten labeled pouches hold sealed single-dose packets, each with its original label. <span class="wide">Made for first-year students, starting at UW.</span></p>
         <div class="cta">
           <a class="btn mag" href="#join">Join the waitlist</a>
           <button class="btn ghost mag" type="button" data-step="1">Unzip it</button>
@@ -516,13 +516,13 @@ document.addEventListener('click',e=>{const b=e.target.closest?e.target.closest(
 
 /* ---------- drawing shown while the 3D loads, or when a device has no WebGL ---------- */
 function poster(){const L=ST,pal=PAL[L.pal],sw=L.pat==='stripe'?(L.lw?4:10):7;
- let k=`<svg viewBox="0 0 640 400" role="img" aria-label="Drawing of the open Picsis case seen from above"><defs><pattern id="pf" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="${L.base}"/><rect width="${sw}" height="20" fill="${L.c}"/></pattern></defs><ellipse cx="320" cy="368" rx="286" ry="18" fill="#000" opacity=".28"/>`;
+ let k=`<svg viewBox="0 0 640 344" role="img" aria-label="Drawing of the open Picsis case seen from above"><defs><pattern id="pf" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="${L.base}"/><rect width="${sw}" height="20" fill="${L.c}"/></pattern></defs><ellipse cx="320" cy="312" rx="286" ry="16" fill="#000" opacity=".28"/>`;
  [-1,1].forEach(s=>{const f=s>0?1:0,X=d=>320+s*d;
-  k+=`<path d="M320 52H${X(214)}a72 72 0 0 ${f} ${s*72} 72v140a72 72 0 0 ${f} ${-s*72} 72H320Z" fill="url(#pf)" stroke="${L.zip}" stroke-width="7"/>`;
-  k+=`<path d="M320 78H${X(210)}a50 50 0 0 ${f} ${s*50} 50v136a50 50 0 0 ${f} ${-s*50} 50H320Z" fill="${L.base}" stroke="${L.c}" stroke-opacity=".5"/>`;
-  k+=`<rect x="${X(13)-3}" y="92" width="6" height="210" rx="3" fill="#8d9588"/>`;
+  k+=`<path d="M320 52H${X(214)}a72 72 0 0 ${f} ${s*72} 72v84a72 72 0 0 ${f} ${-s*72} 72H320Z" fill="url(#pf)" stroke="${L.zip}" stroke-width="7"/>`;
+  k+=`<path d="M320 78H${X(210)}a50 50 0 0 ${f} ${s*50} 50v80a50 50 0 0 ${f} ${-s*50} 50H320Z" fill="${L.base}" stroke="${L.c}" stroke-opacity=".5"/>`;
+  k+=`<rect x="${X(13)-3}" y="92" width="6" height="154" rx="3" fill="#8d9588"/>`;
   for(let i=4;i>=0;i--){const c=pal[(s>0?5:0)+i],w=118+i*24,x0=s>0?X(18):X(18)-w,lab=DEFS[(s>0?5:0)+i][0];
-   k+=`<rect x="${x0}" y="${100+i*4}" width="${w}" height="${194-i*8}" rx="10" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".55"/><rect x="${s>0?x0+w-52:x0+8}" y="${112+i*35}" width="44" height="19" rx="5" fill="${c}"/><text x="${(s>0?x0+w-52:x0+8)+22}" y="${126+i*35}" text-anchor="middle" font-size="11" font-weight="800" font-family="Manrope,system-ui,sans-serif" fill="${lum(c)>.62?'#1d2116':'#fff'}">${lab}</text>`}});
+   k+=`<rect x="${x0}" y="${100+i*4}" width="${w}" height="${138-i*8}" rx="10" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".55"/><rect x="${s>0?x0+w-52:x0+8}" y="${106+i*23}" width="44" height="19" rx="5" fill="${c}"/><text x="${(s>0?x0+w-52:x0+8)+22}" y="${120+i*23}" text-anchor="middle" font-size="11" font-weight="800" font-family="Manrope,system-ui,sans-serif" fill="${lum(c)>.62?'#1d2116':'#fff'}">${lab}</text>`}});
  k+=`<rect x="84" y="40" width="38" height="24" rx="7" fill="${L.pull}"/><rect x="60" y="45" width="30" height="14" rx="7" fill="none" stroke="${L.pull}" stroke-width="4"/></svg>`;$('poster').innerHTML=k}
 try{poster()}catch(e){}
 
@@ -544,22 +544,22 @@ addEventListener('keydown',e=>{const kt=e.target;if(!inStage||e.altKey||e.ctrlKe
 const cv=$('gl'),userLift=new Set;let drag=null,vYaw=0,hov={i:-1,bag:false};
 const openTarget=p=>p>=.83?1-seg(p,.83,.95):.4*seg(p,.13,.27)+.6*seg(p,.3,.41);
 const KF=[ /* scroll position, camera, look-at, case turn, picture shift right and up (share of the view) */
-{p:0,pos:[0,4,6.5],tgt:[0,.8,0],yaw:.6,ox:.17,oy:.02},
-{p:.12,pos:[0,4,6.5],tgt:[0,.8,0],yaw:.5,ox:.17,oy:0},
-{p:.28,pos:[0,4.3,6.9],tgt:[0,.8,0],yaw:1.3,ox:.17,oy:0},
-{p:.42,pos:[0,6.4,7.2],tgt:[0,.8,0],yaw:0,ox:.17,oy:0},
-{p:.5,pos:[0,6.4,7.2],tgt:[0,.8,0],yaw:0,ox:.17,oy:0},
+{p:0,pos:[0,3.45,6.2],tgt:[0,.42,0],yaw:.6,ox:.17,oy:.02},
+{p:.12,pos:[0,3.45,6.2],tgt:[0,.42,0],yaw:.5,ox:.17,oy:0},
+{p:.28,pos:[0,3.7,6.4],tgt:[0,.42,0],yaw:1.3,ox:.17,oy:0},
+{p:.42,pos:[0,5.9,7],tgt:[0,.7,0],yaw:0,ox:.17,oy:0},
+{p:.5,pos:[0,5.9,7],tgt:[0,.7,0],yaw:0,ox:.17,oy:0},
 {p:.57,pos:[2.2,3.9,8.8],tgt:[.9,1.75,.8],yaw:0,ox:.2,oy:-.02},
 {p:.8,pos:[2.2,3.9,8.8],tgt:[.9,1.75,.8],yaw:0,ox:.2,oy:-.02},
-{p:.86,pos:[0,6,7.6],tgt:[0,.8,0],yaw:0,ox:.17,oy:0},
-{p:.96,pos:[0,3.6,6.2],tgt:[0,.8,0],yaw:.6,ox:.17,oy:0},
-{p:1.01,pos:[0,3.6,6.2],tgt:[0,.8,0],yaw:.6,ox:.17,oy:0}];
+{p:.86,pos:[0,5.7,7.3],tgt:[0,.7,0],yaw:0,ox:.17,oy:0},
+{p:.96,pos:[0,3.3,5.9],tgt:[0,.42,0],yaw:.6,ox:.17,oy:0},
+{p:1.01,pos:[0,3.3,5.9],tgt:[0,.42,0],yaw:.6,ox:.17,oy:0}];
 function kf(p){let i=0;while(i<KF.length-2&&p>=KF[i+1].p)i++;const a=KF[i],b=KF[i+1],u=sm(seg(p,a.p,b.p)),m=(x,y)=>x+(y-x)*u;
  return{pos:a.pos.map((v,j)=>m(v,b.pos[j])),tgt:a.tgt.map((v,j)=>m(v,b.tgt[j])),yaw:m(a.yaw,b.yaw),ox:m(a.ox,b.ox),oy:m(a.oy,b.oy)}}
 const DEMO=6; /* the pouch the story lifts, throws away and replaces */
 
 function init3D(){
- const TW=2.4,TD=2.1,Ht=.85,R=.5,T=.1,HX=.17,PB=1.95,PW=1.55;
+ const TW=2.3,TD=1.7,Ht=.4,R=.42,T=.1,HX=.17,PB=1.85,PW=1.14,PT=.045,PS=.055,P0=.095,ZE=.11; /* slim, pocketable proportions: each half is .4 thick */
  const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,100);
@@ -578,7 +578,7 @@ function init3D(){
  fabTex.push(tex);
  const bagMat=new THREE.MeshStandardMaterial({map:tex,roughness:.95,side:THREE.DoubleSide});
  const zipMat=new THREE.MeshStandardMaterial({color:ST.zip,roughness:.7});
- const goldMat=new THREE.MeshStandardMaterial({color:ST.pull,metalness:.8,roughness:.3});
+ const goldMat=new THREE.MeshStandardMaterial({color:ST.pull,metalness:.35,roughness:.35,emissive:ST.pull,emissiveIntensity:.16});
  function mesh(g,m,x,y,z,par){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;(par||bag).add(o);return o}
  const box=(w,h,d,m,x,y,z,par)=>mesh(new THREE.BoxGeometry(w,h,d),m,x,y,z,par);
  function poly(x0,x1,d,r,xf){const p=[],n=10,h=d/2;p.push([x0,-h],[x1-r,-h]);
@@ -586,35 +586,38 @@ function init3D(){
   for(let i=0;i<=n;i++){const a=i/n*PI/2;p.push([x1-r+Math.cos(a)*r,h-r+Math.sin(a)*r])}
   p.push([xf===undefined?x0:xf,h]);return p}
  const V=(p,sx)=>p.map(q=>new THREE.Vector2(sx*q[0],q[1]));
- function bandS(sx,t,g){g=g||0;return new THREE.Shape(V(poly(0,TW,TD,R,g).concat(poly(0,TW-t,TD-2*t,R-t,g).reverse()),sx))}
+ function bandS(sx,t,g,e){g=g||0;e=e||0;return new THREE.Shape(V(poly(0,TW+e,TD+2*e,R+e,g).concat(poly(0,TW-t,TD-2*t,R-t,g).reverse()),sx))}
  function ext(s,depth,b){b=b||0;const g=new THREE.ExtrudeGeometry(s,{depth,bevelEnabled:b>0,bevelSize:b,bevelThickness:b,bevelSegments:6,curveSegments:24});g.rotateX(-PI/2);return g}
  const rg=new THREE.Group();rg.position.set(0,Ht,0);bag.add(rg);
  const railM=new THREE.MeshStandardMaterial({color:0x8d9588,metalness:.5,roughness:.5});
- function pockets(sx,par,yO){[.72,1.5].forEach(cx=>{const x=sx*cx,z=-.815;
-  const pn=new THREE.Mesh(new THREE.BoxGeometry(.72,.52,.02),new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.35,roughness:.3,depthWrite:false}));
-  pn.position.set(x,yO+.4,z);par.add(pn);pn.add(new THREE.LineSegments(new THREE.EdgesGeometry(pn.geometry),new THREE.LineBasicMaterial({color:0x7f9a6b})));
-  box(.74,.05,.03,zipMat,x,yO+.665,z,par)})}
+ function pockets(sx,par,yO){[.68,1.44].forEach(cx=>{const x=sx*cx,z=-TD/2+.225;
+  const pn=new THREE.Mesh(new THREE.BoxGeometry(.66,.2,.02),new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.35,roughness:.3,depthWrite:false}));
+  pn.position.set(x,yO+.215,z);par.add(pn);pn.add(new THREE.LineSegments(new THREE.EdgesGeometry(pn.geometry),new THREE.LineBasicMaterial({color:0x7f9a6b})));
+  box(.68,.035,.03,zipMat,x,yO+.33,z,par)})}
  function tray(sx,par,yO){
   mesh(ext(bandS(sx,T),Ht-.2,.1),bagMat,0,yO+.1,0,par);
   mesh(ext(new THREE.Shape(V(poly(0,TW,TD,R),sx)),.02,.05),bagMat,0,yO+.05,0,par);
-  mesh(ext(bandS(sx,.2),.04),zipMat,0,yO+Ht-.02,0,par);
-  const rod=mesh(new THREE.CylinderGeometry(.035,.035,TD-.5,12),railM,sx*HX,yO+.12,0,par);rod.rotation.x=PI/2;pockets(sx,par,yO)}
+  mesh(ext(bandS(sx,.2,0,ZE),.07),zipMat,0,yO+Ht-.035,0,par);
+  const rod=mesh(new THREE.CylinderGeometry(.03,.03,TD-.44,12),railM,sx*HX,yO+.08,0,par);rod.rotation.x=PI/2;pockets(sx,par,yO)}
  tray(-1,bag,0);tray(1,rg,-Ht);
  /* a thin fabric spine, so the closed case is whole from every side; opened flat it becomes the ridge between the two rails */
- const spT=tex.clone();spT.repeat.set(1.9,.82);spT.needsUpdate=true;fabTex.push(spT);
+ const spT=tex.clone();spT.repeat.set((TD-.36)*1.1,(Ht-.1)*1.1);spT.needsUpdate=true;fabTex.push(spT);
  const spM=new THREE.MeshStandardMaterial({map:spT,roughness:.95});
- box(.03,Ht-.1,1.74,spM,.025,(Ht+.1)/2,0,bag);box(.03,Ht-.1,1.74,spM,-.025,-(Ht-.1)/2,0,rg);
+ box(.03,Ht-.1,TD-.36,spM,.025,(Ht+.1)/2,0,bag);box(.03,Ht-.1,TD-.36,spM,-.025,-(Ht-.1)/2,0,rg);
  /* logo patch on top of the closed case */
  const lc=document.createElement('canvas');lc.width=lc.height=256;{const g=lc.getContext('2d');g.scale(1.28,1.28);g.beginPath();g.moveTo(31,0);g.arcTo(200,0,200,200,31);g.arcTo(200,200,0,200,31);g.arcTo(0,200,0,0,31);g.arcTo(0,0,200,0,31);g.closePath();g.fillStyle='#f9f4e6';g.fill();g.fillStyle='#606e4a';g.fill(new Path2D(LOGO),'evenodd')}
- const logo=mesh(new THREE.PlaneGeometry(.5,.5),new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(lc),roughness:.8,transparent:true}),.5,-Ht-.004,.62,rg);
+ const logo=mesh(new THREE.PlaneGeometry(.46,.46),new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(lc),roughness:.8,transparent:true}),.56,-Ht-.004,.42,rg);
  logo.rotation.set(PI/2,0,PI);logo.castShadow=false;
  /* zipper pull */
  const pull=new THREE.Group();bag.add(pull);
- box(.16,.07,.24,goldMat,0,0,0,pull);
- const ch=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,.025,24),goldMat);ch.position.set(0,-.01,.2);ch.rotation.z=PI/2;pull.add(ch);
- const zp=[[-.3,TD/2-.06],[-TW+R,TD/2-.06],[-TW+.07,TD/2-R],[-TW+.07,-TD/2+R],[-TW+R,-TD/2+.06],[-.3,-TD/2+.06]];
+ box(.19,.1,.07,goldMat,0,0,.02,pull);box(.06,.05,.03,goldMat,0,-.065,.05,pull);box(.12,.18,.024,goldMat,0,-.17,.062,pull);
+ const ch=new THREE.Mesh(new THREE.CylinderGeometry(.078,.078,.026,24),goldMat);ch.position.set(0,-.265,.062);ch.rotation.x=PI/2;ch.castShadow=true;pull.add(ch);
+ const zp=[[-.3,TD/2+ZE]]; /* the outer edge of the zipper tape: front, around the far end, back */
+ for(let i=0;i<=6;i++){const a=PI/2+i/6*PI/2;zp.push([-TW+R+Math.cos(a)*(R+ZE),TD/2-R+Math.sin(a)*(R+ZE)])}
+ for(let i=0;i<=6;i++){const a=PI+i/6*PI/2;zp.push([-TW+R+Math.cos(a)*(R+ZE),-TD/2+R+Math.sin(a)*(R+ZE)])}
+ zp.push([-.3,-TD/2-ZE]);
  const zl=[0];for(let i=1;i<zp.length;i++)zl.push(zl[i-1]+Math.hypot(zp[i][0]-zp[i-1][0],zp[i][1]-zp[i-1][1]));
- function zipAt(t){const d=t*zl[zl.length-1];let i=1;while(i<zl.length-1&&zl[i]<d)i++;const u=(d-zl[i-1])/(zl[i]-zl[i-1]);return[zp[i-1][0]+(zp[i][0]-zp[i-1][0])*u,zp[i-1][1]+(zp[i][1]-zp[i-1][1])*u]}
+ function zipAt(t){const d=t*zl[zl.length-1];let i=1;while(i<zl.length-1&&zl[i]<d)i++;const u=(d-zl[i-1])/(zl[i]-zl[i-1]),dx=zp[i][0]-zp[i-1][0],dz=zp[i][1]-zp[i-1][1];return[zp[i-1][0]+dx*u,zp[i-1][1]+dz*u,Math.atan2(dz,-dx)]}
  /* pouches and packets */
  const ptc={};
  function ptex(n,c){const k=n+c;if(ptc[k])return ptc[k];const v=document.createElement('canvas');v.width=190;v.height=128;const g=v.getContext('2d');
@@ -624,24 +627,24 @@ function init3D(){
   return ptc[k]=new THREE.CanvasTexture(v)}
  function packets(p,list){if(p.pg)p.g.remove(p.pg);const pg=new THREE.Group();p.pg=pg;const n=list.length;
   list.forEach((it,k)=>{const f=new THREE.MeshStandardMaterial({map:ptex(it[0],it[2]),roughness:.5,metalness:.2}),e=new THREE.MeshStandardMaterial({color:0xe8e8e2,metalness:.4,roughness:.4});
-   const m=mesh(new THREE.BoxGeometry(.5,.02,.36),[e,e,f,f,e,e],p.dir*PB*.5,.06,(k-(n-1)/2)*.45,pg);m.rotation.y=(Math.random()-.5)*.1});
+   const m=mesh(new THREE.BoxGeometry(.5,.014,.32),[e,e,f,f,e,e],p.dir*PB*.5,PT/2+.002,(k-(n-1)/2)*.36,pg);m.rotation.y=(Math.random()-.5)*.1});
   p.g.add(pg)}
  const P=[];
  function drawTab(p){const c=p.tc,g=c.getContext('2d');g.fillStyle=p.color;g.fillRect(0,0,c.width,c.height);g.fillStyle=lum(p.color)>.62?'#222':'#fff';g.font='bold 36px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(p.label,c.width/2,c.height/2+2);p.tt.needsUpdate=true}
  DEFS.forEach((def,i)=>{const label=def[0],color=PAL[ST.pal][i];
   const t=i<5?0:1,k=i%5,sx=t?1:-1,dir=sx,par=t?rg:bag,yO=t?-Ht:0;
-  const g=new THREE.Group();g.rotation.order='YXZ';g.position.set(sx*HX,yO+.16+k*.12,0);g.userData.i=i;par.add(g);
-  const p={by:yO+.16+k*.12,i,g,sx,dir,th:(30+15*k)*PI/180,label,color,sl:0,ry:0,z:0,tz:0,s:1,ts:1,gone:false,leaving:false};
-  const body=new THREE.Mesh(new THREE.BoxGeometry(PB,.1,PW),new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.18,roughness:.1,depthWrite:false,side:THREE.DoubleSide}));
-  body.position.set(dir*PB/2,.05,0);g.add(body);
+  const g=new THREE.Group();g.rotation.order='YXZ';g.position.set(sx*HX,yO+P0+k*PS,0);g.userData.i=i;par.add(g);
+  const p={by:yO+P0+k*PS,i,g,sx,dir,th:(30+15*k)*PI/180,label,color,sl:0,ry:0,z:0,tz:0,s:1,ts:1,gone:false,leaving:false};
+  const body=new THREE.Mesh(new THREE.BoxGeometry(PB,PT,PW),new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.18,roughness:.1,depthWrite:false,side:THREE.DoubleSide}));
+  body.position.set(dir*PB/2,PT/2,0);g.add(body);
   p.edge=new THREE.LineBasicMaterial({color:0xaab5ac});body.add(new THREE.LineSegments(new THREE.EdgesGeometry(body.geometry),p.edge));
   p.zm=new THREE.MeshStandardMaterial({color,roughness:.5});
-  box(.14,.13,PW+.03,p.zm,dir*.07,.06,0,g);
-  box(.07,.11,PW,p.zm,dir*(PB-.04),.05,0,g);
+  box(.12,PT+.02,PW+.03,p.zm,dir*.06,PT/2,0,g);
+  box(.06,PT+.008,PW,p.zm,dir*(PB-.035),PT/2,0,g);
   p.tc=document.createElement('canvas');p.tc.width=200;p.tc.height=100;p.tt=new THREE.CanvasTexture(p.tc);
   p.sm=new THREE.MeshStandardMaterial({color,roughness:.6});
   const fm=new THREE.MeshStandardMaterial({map:p.tt,roughness:.6});
-  box(.42,.02,.26,[p.sm,p.sm,fm,fm,p.sm,p.sm],dir*(PB-.3),.11,((k%3)-1)*.5,g);
+  box(.4,.014,.24,[p.sm,p.sm,fm,fm,p.sm,p.sm],dir*(PB-.28),PT+.009,((k%3)-1)*.36,g);
   drawTab(p);packets(p,def[1]);P.push(p)});
 
  const ray=new THREE.Raycaster(),mv=new THREE.Vector2();if(ray.params&&ray.params.Line)ray.params.Line.threshold=.02;
@@ -649,13 +652,13 @@ function init3D(){
   if(open>.97){const hit=ray.intersectObjects(P.filter(p=>p.g.visible).map(p=>p.g),true)[0];if(hit){let o=hit.object;while(o&&o.userData.i===undefined)o=o.parent;if(o)return{i:o.userData.i,bag:true}}}
   return{i:-1,bag:ray.intersectObject(bag,true).length>0}}
 
- let open=0,W=0,H=0,spin=0,yawS=KF[0].yaw,oxS=KF[0].ox,oyS=KF[0].oy,first=true,pPrev=0,force=false;
+ let open=0,W=0,H=0,spin=0,pullA=0,yawS=KF[0].yaw,oxS=KF[0].ox,oyS=KF[0].oy,first=true,pPrev=0,force=false;
  const cp=KF[0].pos.slice(),ct=KF[0].tgt.slice();
  function frame(dt,t,S){
   const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;if(w!==W||h!==H){W=w;H=h;renderer.setSize(w,h,false)}
   const p=S.p,K=kf(p),asp=W/H,fit=Math.max(1,(S.wide?1.79:.86)/asp),e1=first?1:ease(.1,dt);first=false;
   for(let j=0;j<3;j++){ct[j]+=(K.tgt[j]-ct[j])*e1;cp[j]+=(K.tgt[j]+(K.pos[j]-K.tgt[j])*fit-cp[j])*e1}
-  yawS+=(K.yaw-yawS)*e1;oxS+=((S.wide?K.ox:0)-oxS)*e1;oyS+=((S.wide?K.oy:0)-oyS)*e1;
+  yawS+=(K.yaw-yawS)*e1;oxS+=((S.wide?K.ox:0)-oxS)*e1;oyS+=((S.wide?K.oy:.06)-oyS)*e1;
   cam.position.set(cp[0]+S.mx*.55,cp[1]-S.my*.32,cp[2]);cam.lookAt(ct[0],ct[1],ct[2]);cam.setViewOffset(W,H,-oxS*W,oyS*H,W,H);
   /* what the scroll asks of each pouch */
   if(pPrev<.665&&p>=.745&&pPrev>.4)force=true;pPrev=p;
@@ -664,8 +667,8 @@ function init3D(){
   const busy=P.some(q=>!q.gone&&q.sl>.05),oT=openTarget(p);
   open+=(((oT<1&&busy)?1:oT)-open)*ease(.12,dt);
   const zipT=cl(open/.4,0,1),lidT=sm(cl((open-.4)/.4,0,1)),fan=sm(cl((open-.8)/.2,0,1));
-  rg.rotation.z=PI*(1-lidT);bag.position.x=1.2*(1-lidT);
-  const z=zipAt(zipT);pull.position.set(z[0],Ht+.07,z[1]);
+  rg.rotation.z=PI*(1-lidT);bag.position.x=TW/2*(1-lidT);
+  const z=zipAt(zipT);pull.position.set(z[0],Ht,z[1]);let da=z[2]-pullA;da=Math.atan2(Math.sin(da),Math.cos(da));pullA+=da*ease(.3,dt);pull.rotation.y=pullA;
   /* the case itself: sway in the hero, spin while picking a look, follow the pointer and the drag */
   const w0=1-sm(seg(p,0,.12)),w5=sm(seg(p,.88,.95));
   if(w5>0&&!RM)spin+=dt*.55*w5;else spin*=1-ease(.08,dt);if(spin>PI)spin-=2*PI;
@@ -689,7 +692,7 @@ function init3D(){
    q.edge.color.set(q.i===hov.i?ST.pull:0xaab5ac)});
   pl.position.set(S.mx*4.5,3.3-S.my*1.6,4.3);glowM.opacity=.4+.08*Math.sin(t*.9);
   renderer.render(scene,cam)}
- function restyle(){zipMat.color.set(ST.zip);goldMat.color.set(ST.pull);glowM.color.set(ST.glow);const pal=PAL[ST.pal];
+ function restyle(){zipMat.color.set(ST.zip);goldMat.color.set(ST.pull);goldMat.emissive.set(ST.pull);glowM.color.set(ST.glow);const pal=PAL[ST.pal];
   P.forEach((p,j)=>{p.color=pal[j];p.zm.color.set(p.color);p.sm.color.set(p.color);drawTab(p)})}
  return{frame,restyle,pick,isOpen:()=>open>.97}}
 

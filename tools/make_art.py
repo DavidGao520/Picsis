@@ -1,4 +1,4 @@
-# Builds the README artwork (banner and looks strip) for the repo. Run: python3 -I make_art.py <repo dir>
+# Builds the README artwork (banner and looks strip). Run from the repo root: python3 tools/make_art.py .
 import sys, os, xml.dom.minidom
 out = os.path.join(sys.argv[1], 'assets'); os.makedirs(out, exist_ok=True)
 LOGO = "M47 30H113.5A52.5 52.5 0 0 1 113.5 135H77V166a10 10 0 0 1-10 10H47a10 10 0 0 1-10-10V40a10 10 0 0 1 10-10ZM87 50h25v21h21v24.5h-21V116h-25V95.5h-21V71h21Z"

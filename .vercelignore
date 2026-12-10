@@ -1,0 +1,5 @@
+# Only the site itself is deployed. Docs and tools stay in the repo.
+README.md
+CHANGELOG.md
+docs/
+tools/
